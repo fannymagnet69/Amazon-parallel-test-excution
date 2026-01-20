@@ -1,0 +1,28 @@
+package factory;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class DriverManager {
+
+    private static ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();
+
+    public static void initDriver() {
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--start-maximized");
+        options.addArguments("--disable-notifications");
+        tlDriver.set(new ChromeDriver(options));
+    }
+
+    public static WebDriver getDriver() {
+        return tlDriver.get();
+    }
+
+    public static void quitDriver() {
+        if (tlDriver.get() != null) {
+            tlDriver.get().quit();
+            tlDriver.remove();
+        }
+    }
+}
